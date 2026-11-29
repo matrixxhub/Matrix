@@ -1,7 +1,6 @@
 -- MATRIX HUB | AVISO DE MUDANZA
--- Este archivo se conserva únicamente para avisar a quienes usan el loadstring antiguo.
+-- Este archivo se conserva para avisar a quienes usan el loadstring antiguo.
 
-local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 
 local oldGui = CoreGui:FindFirstChild("MatrixMigrationNotice")
@@ -24,14 +23,35 @@ corner.CornerRadius = UDim.new(0, 12)
 corner.Parent = frame
 
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, -24, 0, 34)
+title.Size = UDim2.new(1, -58, 0, 34)
 title.Position = UDim2.fromOffset(12, 12)
 title.BackgroundTransparency = 1
 title.Text = "MATRIX HUB"
 title.TextColor3 = Color3.fromRGB(80, 255, 150)
 title.Font = Enum.Font.GothamBold
 title.TextSize = 21
+title.TextXAlignment = Enum.TextXAlignment.Left
 title.Parent = frame
+
+-- X para cerrar el aviso completo.
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.fromOffset(28, 28)
+closeButton.Position = UDim2.new(1, -38, 0, 10)
+closeButton.BackgroundColor3 = Color3.fromRGB(45, 50, 60)
+closeButton.BorderSizePixel = 0
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextSize = 14
+closeButton.Parent = frame
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 7)
+closeCorner.Parent = closeButton
+
+closeButton.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
 
 local message = Instance.new("TextLabel")
 message.Size = UDim2.new(1, -28, 0, 42)
@@ -55,9 +75,11 @@ local function makeButton(text, y, color, callback)
     button.Font = Enum.Font.GothamBold
     button.TextSize = 13
     button.Parent = frame
-    local c = Instance.new("UICorner")
-    c.CornerRadius = UDim.new(0, 8)
-    c.Parent = button
+
+    local buttonCorner = Instance.new("UICorner")
+    buttonCorner.CornerRadius = UDim.new(0, 8)
+    buttonCorner.Parent = button
+
     button.MouseButton1Click:Connect(callback)
 end
 
