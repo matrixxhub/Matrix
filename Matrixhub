@@ -1,0 +1,75 @@
+-- MATRIX HUB | AVISO DE MUDANZA
+-- Este archivo se conserva únicamente para avisar a quienes usan el loadstring antiguo.
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+
+local oldGui = CoreGui:FindFirstChild("MatrixMigrationNotice")
+if oldGui then oldGui:Destroy() end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MatrixMigrationNotice"
+gui.ResetOnSpawn = false
+gui.Parent = CoreGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(360, 190)
+frame.Position = UDim2.new(0.5, -180, 0.5, -95)
+frame.BackgroundColor3 = Color3.fromRGB(13, 16, 22)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -24, 0, 34)
+title.Position = UDim2.fromOffset(12, 12)
+title.BackgroundTransparency = 1
+title.Text = "MATRIX HUB"
+title.TextColor3 = Color3.fromRGB(80, 255, 150)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 21
+title.Parent = frame
+
+local message = Instance.new("TextLabel")
+message.Size = UDim2.new(1, -28, 0, 42)
+message.Position = UDim2.fromOffset(14, 48)
+message.BackgroundTransparency = 1
+message.Text = "Nos mudamos de Loadstring. Usa el nuevo acceso para continuar."
+message.TextColor3 = Color3.fromRGB(225, 230, 238)
+message.Font = Enum.Font.Gotham
+message.TextSize = 13
+message.TextWrapped = true
+message.Parent = frame
+
+local function makeButton(text, y, color, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -32, 0, 34)
+    button.Position = UDim2.fromOffset(16, y)
+    button.BackgroundColor3 = color
+    button.BorderSizePixel = 0
+    button.Text = text
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 13
+    button.Parent = frame
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 8)
+    c.Parent = button
+    button.MouseButton1Click:Connect(callback)
+end
+
+local newLoader = 'loadstring(game:HttpGet("https://api.obscuravm.com/scripts/5277412708066399173"))()'
+makeButton("Copiar nuevo Loadstring", 98, Color3.fromRGB(25, 145, 82), function()
+    if typeof(setclipboard) == "function" then
+        setclipboard(newLoader)
+    end
+end)
+
+makeButton("Copiar comunidad de Discord", 140, Color3.fromRGB(65, 75, 105), function()
+    if typeof(setclipboard) == "function" then
+        setclipboard("https://discord.gg/vuXmpnQuX")
+    end
+end)
