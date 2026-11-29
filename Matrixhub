@@ -1,5 +1,6 @@
 -- MATRIX HUB | AVISO DE MUDANZA
 -- Este archivo se conserva para avisar a quienes usan el loadstring antiguo.
+-- Tas idiota si cres que puedes copiarlo puto copión de mierda
 
 local CoreGui = game:GetService("CoreGui")
 
